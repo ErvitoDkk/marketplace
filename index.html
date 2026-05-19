@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G&C Store</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#222;
+}
+
+#loginPage{
+    width:100%;
+    min-height:100vh;
+    background:linear-gradient(white,silver);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.ktk{
+    width:400px;
+    background:white;
+    border-radius:22px;
+    padding:35px 30px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+
+.logo-login{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:10px;
+}
+
+.pp{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.pp p{
+    color:#777;
+    font-size:14px;
+    margin-top:5px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:2px solid #ddd;
+    border-radius:12px;
+    font-size:15px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#ff7a00;
+}
+
+.opsi{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+.opsi a{
+    color:#ff7a00;
+    text-decoration:none;
+}
+
+button{
+    padding:10px;
+    background:#2d6cdf;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    background:black;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:bold;
+}
+
+#hasil{
+    margin-top:18px;
+    padding:12px;
+    text-align:center;
+    border-radius:10px;
+    font-weight:600;
+    display:none;
+}
+
+.sukses{
+    background:#e7f8ee;
+    color:#15803d;
+}
+
+.gagal{
+    background:#fdecec;
+    color:#b91c1c;
+}
+
+.daftar{
+    text-align:center;
+    margin-top:22px;
+    font-size:14px;
+}
+
+.daftar a{
+    color:#ff7a00;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.navbar{
+    background:maroon;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:bold;
+}
+
+.search-box{
+    flex:1;
+    min-width:220px;
+}
+
+.search-box input{
+    width:100%;
+    padding:12px;
+    border-radius:25px;
+    border:none;
+}
+
+.menu{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    font-weight:600;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+#carousel1{
+    width:100%;
+    height:420px;
+    overflow:hidden;
+    position:relative;
+    background:#ddd;
+}
+
+.carousel-bks{
+    display:flex;
+    height:100%;
+    transition:transform .6s ease-in-out;
+}
+
+.slide{
+    min-width:100%;
+    height:420px;
+    object-fit:cover;
+}
+
+.slider-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(80,0,0,0.45);
+    z-index:1;
+}
+
+.slider-caption{
+    position:absolute;
+    top:50%;
+    left:70px;
+    transform:translateY(-50%);
+    color:white;
+    max-width:600px;
+    z-index:2;
+}
+
+.slider-caption h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.slider-caption p{
+    font-size:18px;
+    line-height:1.6;
+}
+
+.slider-caption button{
+    background:orange;
+    color:black;
+    padding:13px 25px;
+    border-radius:25px;
+    font-weight:bold;
+}
+
+.nav-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,0.5);
+    color:white;
+    font-size:26px;
+    padding:10px 15px;
+    z-index:3;
+}
+
+#prev{left:20px}
+#next{right:20px}
+
+.dots{
+    position:absolute;
+    bottom:18px;
+    width:100%;
+    text-align:center;
+    z-index:3;
+}
+
+.dot{
+    display:inline-block;
+    width:12px;
+    height:12px;
+    background:white;
+    border-radius:50%;
+    margin:0 5px;
+    opacity:.6;
+    cursor:pointer;
+}
+
+.dot.active{
+    background:orange;
+    opacity:1;
+}
+
+.home-section{
+    padding:50px 30px;
+    background:white;
+    text-align:center;
+}
+
+.home-section h2{
+    color:maroon;
+    font-size:35px;
+}
+
+.home-section p{
+    max-width:850px;
+    margin:auto;
+    line-height:1.8;
+    color:#555;
+    font-size:17px;
+}
+
+.promo-section{
+    padding:50px 30px;
+    background:#fff7e6;
+    text-align:center;
+}
+
+.promo-section h2{
+    color:maroon;
+    font-size:34px;
+}
+
+.promo-wrapper{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+    margin-top:30px;
+}
+
+.promo-card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.promo-card h3{
+    color:maroon;
+}
+
+.promo-card span{
+    display:inline-block;
+    background:orange;
+    padding:8px 15px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.filter-area{
+    padding:20px 30px;
+    background:white;
+}
+
+.filter{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+select{
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+.container{
+    display:flex;
+    padding:25px;
+    gap:25px;
+    align-items:flex-start;
+}
+
+.produk-list{
+    flex:3;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:22px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.badge{
+    position:absolute;
+    top:12px;
+    left:12px;
+    background:orange;
+    color:black;
+    font-weight:bold;
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    background:#ddd;
+}
+
+.card-body{
+    padding:15px;
+}
+
+.card-body h3{
+    margin-bottom:8px;
+    font-size:18px;
+}
+
+.label{
+    font-size:13px;
+    color:#777;
+    margin-bottom:8px;
+}
+
+.rating{
+    color:#f5a400;
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.harga{
+    font-weight:bold;
+    color:maroon;
+    font-size:18px;
+    margin:8px 0;
+}
+
+.stok{
+    font-size:13px;
+    color:green;
+    margin-bottom:10px;
+}
+
+.card button{
+    width:100%;
+    font-weight:bold;
+    margin-top:7px;
+}
+
+.detail-btn{
+    background:maroon;
+}
+
+.cart{
+    flex:1.2;
+    background:white;
+    padding:20px;
+    border-radius:18px;
+    box-shadow:0 5px 18px rgba(0,0,0,0.08);
+    position:sticky;
+    top:95px;
+    overflow-x:auto;
+}
+
+.cart h2{
+    color:maroon;
+    margin-bottom:10px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+}
+
+th,td{
+    padding:8px;
+    border-bottom:1px solid #eee;
+}
+
+.cart-img{
+    width:45px;
+    height:45px;
+    border-radius:8px;
+    object-fit:cover;
+}
+
+.qty-control{
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+.qty-btn{
+    width:25px;
+    height:25px;
+    padding:0;
+}
+
+.remove-btn{
+    background:red;
+    padding:5px 8px;
+}
+
+.total-section{
+    margin-top:15px;
+    padding-top:12px;
+    border-top:2px solid #eee;
+}
+
+.total-row{
+    display:flex;
+    justify-content:space-between;
+    margin:8px 0;
+}
+
+.grand{
+    font-size:19px;
+    font-weight:bold;
+    color:maroon;
+}
+
+.checkout{
+    width:100%;
+    margin-top:12px;
+    background:orange;
+    color:black;
+    font-weight:bold;
+}
+
+.empty{
+    text-align:center;
+    color:#777;
+    padding:20px;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+    padding:25px;
+}
+
+.modal-content{
+    background:white;
+    max-width:780px;
+    margin:70px auto;
+    border-radius:22px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    top:12px;
+    right:18px;
+    font-size:30px;
+    font-weight:bold;
+    cursor:pointer;
+    color:maroon;
+}
+
+.modal-img{
+    width:100%;
+    height:100%;
+    min-height:360px;
+    object-fit:cover;
+}
+
+.modal-body{
+    padding:30px;
+}
+
+.modal-body h2{
+    color:maroon;
+}
+
+.modal-price{
+    font-size:25px;
+    color:maroon;
+    font-weight:bold;
+    margin:12px 0;
+}
+
+.modal-desc{
+    background:#f7f7f7;
+    padding:15px;
+    border-radius:14px;
+    margin:15px 0;
+}
+
+.modal-action{
+    display:flex;
+    gap:10px;
+}
+
+.modal-action button{
+    flex:1;
+}
+
+.modal-cart{
+    background:orange;
+    color:black;
+}
+
+.modal-close-btn{
+    background:#555;
+}
+
+.cs-section{
+    padding:60px 30px;
+    background:linear-gradient(135deg, maroon, #7a0000);
+    color:white;
+    text-align:center;
+}
+
+.cs-content{
+    max-width:850px;
+    margin:auto;
+}
+
+.cs-content h2{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.cs-content p{
+    line-height:1.8;
+    font-size:17px;
+}
+
+.cs-box{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.cs-item{
+    background:rgba(255,255,255,0.12);
+    padding:18px;
+    border-radius:15px;
+    font-weight:bold;
+}
+
+.cs-button{
+    margin-top:35px;
+    background:orange;
+    color:black;
+    font-weight:bold;
+    padding:15px 35px;
+    border-radius:30px;
+}
+
+.footer{
+    text-align:center;
+    padding:22px;
+    background:maroon;
+    color:white;
+}
+
+@media(max-width:950px){
+    .container{
+        flex-direction:column;
+    }
+
+    .cart{
+        width:100%;
+        position:static;
+    }
+
+    .slider-caption{
+        left:25px;
+        right:25px;
+    }
+
+    .slider-caption h1{
+        font-size:30px;
+    }
+
+    #carousel1,.slide{
+        height:320px;
+    }
+
+    .modal-content{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loginPage">
+    <div class="ktk">
+
+        <div class="logo-login">🛒</div>
+
+        <div class="pp">
+            <h2>Selamat Datang</h2>
+            <p>Login untuk masuk ke G&C Store</p>
+        </div>
+
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Masukkan username">
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Masukkan password">
+        </div>
+
+        <div class="opsi">
+            <span><input type="checkbox" style="width:auto;"> Ingat saya</span>
+
+        </div>
+
+        <button class="login-btn" id="saveLogin">Login</button>
+
+        <div id="hasil"></div>
+
+
+    </div>
+</div>
+
+<div id="marketPage">
+
+    <div class="navbar">
+        <div class="logo">G&C Store</div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari produk fashion..." onkeyup="filterProduk()">
+        </div>
+
+        <div class="menu">
+            <a href="#loginPage">Login</a>
+            <a href="#home">Home</a>
+            <a href="#produk">Produk</a>
+            <a href="#promo">Promo</a>
+            <a href="#cs">CS</a>
+            <span>🛒 <span id="cart-count">0</span></span>
+        </div>
+    </div>
+
+    <div id="carousel1">
+        <div class="carousel-bks" id="carousel-bks">
+            <img src="counter/Screenshot 2026-04-28 074404.png" class="slide">
+            <img src="counter/Screenshot 2026-04-28 074410.png" class="slide">
+            <img src="counter/Screenshot 2026-04-28 074654.png" class="slide">
+        </div>
+
+        <div class="slider-overlay"></div>
+
+        <div class="slider-caption">
+            <h1>Fashion Store Terlengkap</h1>
+            <p>Temukan produk pria, wanita, dan bayi dengan pilihan lengkap dan harga menarik.</p>
+            <button onclick="document.getElementById('produk').scrollIntoView({behavior:'smooth'})">
+                Belanja Sekarang
+            </button>
+        </div>
+
+        <button id="prev" class="nav-btn">❮</button>
+        <button id="next" class="nav-btn">❯</button>
+
+        <div class="dots" id="dots"></div>
+    </div>
+
+    <section class="home-section" id="home">
+        <h2>Selamat Datang di G&C Store</h2>
+        <p>
+            G&C Store menyediakan berbagai kebutuhan fashion dengan tampilan modern,
+            pilihan produk lengkap, harga kompetitif, dan proses belanja yang mudah digunakan.
+            G&C merupakan singkatan dari Grosir and Center.
+        </p>
+    </section>
+
+    <section class="promo-section" id="promo">
+        <h2>Promo Spesial</h2>
+
+        <div class="promo-wrapper">
+            <div class="promo-card">
+                <h3>Diskon Hingga 50%</h3>
+                <p>Berlaku jika sudah belanja Rp1.000.000</p>
+                <span>Promo 50%</span>
+            </div>
+
+            <div class="promo-card">
+                <h3>Gratis Ongkir</h3>
+                <p>Gratis ongkir dengan minimal beli Rp100.000</p>
+                <span>Free Ongkir</span>
+            </div>
+
+            <div class="promo-card">
+                <h3>Harga Ambyar</h3>
+                <p>Harga semua barang Rp1 di jam 17.00</p>
+                <span>Diskon 100%</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="filter-area" id="produk">
+        <div class="filter">
+            <select id="genderFilter" onchange="filterProduk()">
+                <option value="all">Semua Gender</option>
+                <option value="Pria">Pria</option>
+                <option value="Wanita">Wanita</option>
+                <option value="Bayi">Bayi</option>
+            </select>
+
+            <select id="kategoriFilter" onchange="filterProduk()">
+                <option value="all">Semua Barang</option>
+                <option value="Baju">Baju</option>
+                <option value="Celana">Celana</option>
+                <option value="Topi">Topi</option>
+                <option value="Sepatu">Sepatu</option>
+                <option value="Jaket">Jaket</option>
+                <option value="Tas">Tas</option>
+                <option value="Aksesoris">Aksesoris</option>
+            </select>
+
+            <select id="sortFilter" onchange="filterProduk()">
+                <option value="default">Urutkan</option>
+                <option value="murah">Harga Termurah</option>
+                <option value="mahal">Harga Termahal</option>
+                <option value="rating">Rating Tertinggi</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="produk-list" id="produk-list"></div>
+
+        <div class="cart">
+            <h2>Keranjang Belanja</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produk</th>
+                        <th>Qty</th>
+                        <th>Subtotal</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-items"></tbody>
+            </table>
+
+            <div class="total-section">
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <b id="subtotal">Rp 0</b>
+                </div>
+
+                <div class="total-row">
+                    <span>Ongkir</span>
+                    <b id="ongkir">Rp 0</b>
+                </div>
+
+                <div class="total-row grand">
+                    <span>Total</span>
+                    <span id="grand-total">Rp 0</span>
+                </div>
+
+                <button class="checkout" onclick="checkout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <span class="close" onclick="tutupModal()">&times;</span>
+
+            <img id="modalGambar" class="modal-img" src="">
+
+            <div class="modal-body">
+                <h2 id="modalNama"></h2>
+                <div class="modal-price" id="modalHarga"></div>
+                <div class="modal-info" id="modalInfo"></div>
+                <div class="modal-desc" id="modalDeskripsi"></div>
+
+                <div class="modal-action">
+                    <button class="modal-cart" id="modalCartBtn">Tambah ke Keranjang</button>
+                    <button class="modal-close-btn" onclick="tutupModal()">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="cs-section" id="cs">
+        <div class="cs-content">
+            <h2>Hubungi Customer Service</h2>
+            <p>
+                Jika mengalami kendala pada pemesanan, pembayaran, stok produk, atau pengiriman,
+                bantuan dapat diperoleh melalui customer service.
+            </p>
+
+            <div class="cs-box">
+                <div class="cs-item">📞 0811-4262-2226</div>
+                <div class="cs-item">✉️ support@gcstore.com</div>
+                <div class="cs-item">📍 Palembang, Indonesia</div>
+            </div>
+
+            <button class="cs-button" onclick="hubungiCS()">Hubungi CS Sekarang</button>
+        </div>
+    </section>
+
+
+
+</div>
+
+<script>
+let login = document.getElementById("saveLogin");
+
+login.addEventListener("click", function(){
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+    let hasil = document.getElementById("hasil");
+
+    if(username === "" || password === ""){
+        hasil.style.display = "block";
+        hasil.className = "gagal";
+        hasil.innerHTML = "Username dan password wajib diisi";
+    }
+    else if(username === "Ervito" && password === "123"){
+        hasil.style.display = "block";
+        hasil.className = "sukses";
+        hasil.innerHTML = "Login berhasil. Marketplace sudah tersedia di bawah halaman.";
+    }
+    else{
+        hasil.style.display = "block";
+        hasil.className = "gagal";
+        hasil.innerHTML = "Username atau password salah";
+    }
+});
+
+const produk = [
+    {id:1, nama:"Baju Pria Casual", harga:85000, gender:"Pria", kategori:"Baju", gambar:"Screenshot 2026-05-05 065904.png", rating:4.8, stok:20, diskon:"20%", deskripsi:"Baju pria dengan bahan nyaman dan tampilan casual."},
+    {id:2, nama:"Celana Jeans Pria", harga:150000, gender:"Pria", kategori:"Celana", gambar:"Screenshot 2026-05-05 070001.png", rating:4.7, stok:18, diskon:"15%", deskripsi:"Celana jeans pria dengan desain sederhana dan elegan."},
+    {id:3, nama:"Topi Pria Basic", harga:45000, gender:"Pria", kategori:"Topi", gambar:"Screenshot 2026-05-05 065927.png", rating:4.6, stok:25, diskon:"10%", deskripsi:"Topi pria basic yang ringan dan nyaman digunakan."},
+    {id:4, nama:"Sepatu Sneakers Pria", harga:250000, gender:"Pria", kategori:"Sepatu", gambar:"Screenshot 2026-05-05 080219.png", rating:4.9, stok:12, diskon:"30%", deskripsi:"Sepatu sneakers pria dengan model modern."},
+    {id:5, nama:"Jaket Pria", harga:175000, gender:"Pria", kategori:"Jaket", gambar:"Screenshot 2026-05-05 080219.png", rating:4.8, stok:14, diskon:"25%", deskripsi:"Jaket pria dengan bahan nyaman dan tampilan keren."},
+    {id:6, nama:"Tas Selempang Pria", harga:120000, gender:"Pria", kategori:"Tas", gambar:"Screenshot 2026-05-05 080219.png", rating:4.6, stok:17, diskon:"15%", deskripsi:"Tas selempang pria dengan ruang penyimpanan cukup luas."},
+    {id:7, nama:"Baju Wanita", harga:95000, gender:"Wanita", kategori:"Baju", gambar:"Screenshot 2026-05-05 081438.png", rating:4.8, stok:24, diskon:"20%", deskripsi:"Baju wanita dengan tampilan simpel dan nyaman."},
+    {id:8, nama:"Celana Wanita", harga:140000, gender:"Wanita", kategori:"Celana", gambar:"Screenshot 2026-05-05 081425.png", rating:4.7, stok:16, diskon:"15%", deskripsi:"Celana wanita dengan potongan rapi dan bahan nyaman."},
+    {id:9, nama:"Topi Wanita", harga:50000, gender:"Wanita", kategori:"Topi", gambar:"Screenshot 2026-05-05 081432.png", rating:4.5, stok:21, diskon:"10%", deskripsi:"Topi wanita dengan desain manis dan ringan."},
+    {id:10, nama:"Sepatu Wanita", harga:230000, gender:"Wanita", kategori:"Sepatu", gambar:"Screenshot 2026-05-05 080657.png", rating:4.9, stok:10, diskon:"30%", deskripsi:"Sepatu wanita dengan desain elegan dan nyaman."},
+    {id:11, nama:"Tas Wanita", harga:160000, gender:"Wanita", kategori:"Tas", gambar:"Screenshot 2026-05-05 080721.png", rating:4.8, stok:11, diskon:"20%", deskripsi:"Tas wanita dengan desain modis dan ruang penyimpanan luas."},
+    {id:12, nama:"Aksesoris Wanita", harga:35000, gender:"Wanita", kategori:"Aksesoris", gambar:"Screenshot 2026-05-05 080726.png", rating:4.6, stok:28, diskon:"10%", deskripsi:"Aksesoris wanita dengan pilihan menarik."},
+    {id:13, nama:"Baju Bayi", harga:65000, gender:"Bayi", kategori:"Baju", gambar:"Screenshot 2026-05-05 065852.png", rating:4.8, stok:26, diskon:"20%", deskripsi:"Baju bayi dengan bahan lembut dan nyaman."},
+    {id:14, nama:"Celana Bayi", harga:55000, gender:"Bayi", kategori:"Celana", gambar:"Screenshot 2026-05-05 081904.png", rating:4.6, stok:23, diskon:"10%", deskripsi:"Celana bayi dengan bahan ringan dan elastis."},
+    {id:15, nama:"Topi Bayi", harga:35000, gender:"Bayi", kategori:"Topi", gambar:"Screenshot 2026-05-05 081958.png", rating:4.5, stok:20, diskon:"5%", deskripsi:"Topi bayi yang lembut dan ringan."},
+    {id:16, nama:"Sepatu Bayi", harga:75000, gender:"Bayi", kategori:"Sepatu", gambar:"Screenshot 2026-05-05 082021.png", rating:4.7, stok:18, diskon:"15%", deskripsi:"Sepatu bayi dengan desain lucu dan nyaman."}
+];
+
+let cart = [];
+
+function formatRupiah(angka){
+    return "Rp " + angka.toLocaleString("id-ID");
+}
+
+function tampilkanProduk(data){
+    const list = document.getElementById("produk-list");
+    list.innerHTML = "";
+
+    if(data.length === 0){
+        list.innerHTML = `<div class="empty">Produk tidak ditemukan.</div>`;
+        return;
+    }
+
+    data.forEach(item => {
+        list.innerHTML += `
+            <div class="card">
+                <div class="badge">Diskon ${item.diskon}</div>
+                <img src="${item.gambar}" alt="${item.nama}">
+                <div class="card-body">
+                    <h3>${item.nama}</h3>
+                    <div class="label">${item.gender} • ${item.kategori}</div>
+                    <div class="rating">★★★★★ ${item.rating}</div>
+                    <p class="harga">${formatRupiah(item.harga)}</p>
+                    <div class="stok">Stok tersedia: ${item.stok}</div>
+                    <button class="detail-btn" onclick="lihatDetail(${item.id})">Lihat Detail</button>
+                    <button onclick="tambahCart(${item.id})">Tambah ke Keranjang</button>
+                </div>
+            </div>
+        `;
+    });
+}
+
+function lihatDetail(id){
+    const item = produk.find(p => p.id === id);
+
+    document.getElementById("modalGambar").src = item.gambar;
+    document.getElementById("modalNama").innerText = item.nama;
+    document.getElementById("modalHarga").innerText = formatRupiah(item.harga);
+
+    document.getElementById("modalInfo").innerHTML = `
+        <b>Gender:</b> ${item.gender}<br>
+        <b>Kategori:</b> ${item.kategori}<br>
+        <b>Rating:</b> ★★★★★ ${item.rating}<br>
+        <b>Stok:</b> ${item.stok}<br>
+        <b>Diskon:</b> ${item.diskon}
+    `;
+
+    document.getElementById("modalDeskripsi").innerText = item.deskripsi;
+
+    document.getElementById("modalCartBtn").onclick = function(){
+        tambahCart(item.id);
+        tutupModal();
+    };
+
+    document.getElementById("detailModal").style.display = "block";
+}
+
+function tutupModal(){
+    document.getElementById("detailModal").style.display = "none";
+}
+
+window.onclick = function(event){
+    const modal = document.getElementById("detailModal");
+
+    if(event.target === modal){
+        tutupModal();
+    }
+};
+
+function filterProduk(){
+    const gender = document.getElementById("genderFilter").value;
+    const kategori = document.getElementById("kategoriFilter").value;
+    const sort = document.getElementById("sortFilter").value;
+    const keyword = document.getElementById("searchInput").value.toLowerCase();
+
+    let hasil = produk.filter(item => {
+        return (gender === "all" || item.gender === gender) &&
+               (kategori === "all" || item.kategori === kategori) &&
+               item.nama.toLowerCase().includes(keyword);
+    });
+
+    if(sort === "murah"){
+        hasil.sort((a,b) => a.harga - b.harga);
+    }else if(sort === "mahal"){
+        hasil.sort((a,b) => b.harga - a.harga);
+    }else if(sort === "rating"){
+        hasil.sort((a,b) => b.rating - a.rating);
+    }
+
+    tampilkanProduk(hasil);
+}
+
+function tambahCart(id){
+    const item = produk.find(p => p.id === id);
+    const exist = cart.find(p => p.id === id);
+
+    if(exist){
+        exist.qty++;
+    }else{
+        cart.push({...item, qty:1});
+    }
+
+    renderCart();
+}
+
+function tambah(id){
+    const item = cart.find(p => p.id === id);
+    item.qty++;
+    renderCart();
+}
+
+function kurang(id){
+    const item = cart.find(p => p.id === id);
+
+    if(item.qty > 1){
+        item.qty--;
+    }else{
+        cart = cart.filter(p => p.id !== id);
+    }
+
+    renderCart();
+}
+
+function hapus(id){
+    cart = cart.filter(p => p.id !== id);
+    renderCart();
+}
+
+function renderCart(){
+    const tbody = document.getElementById("cart-items");
+    const subtotalEl = document.getElementById("subtotal");
+    const ongkirEl = document.getElementById("ongkir");
+    const totalEl = document.getElementById("grand-total");
+    const cartCount = document.getElementById("cart-count");
+
+    tbody.innerHTML = "";
+
+    let subtotal = 0;
+    let jumlahItem = 0;
+
+    if(cart.length === 0){
+        tbody.innerHTML = `<tr><td colspan="4" class="empty">Keranjang masih kosong.</td></tr>`;
+    }
+
+    cart.forEach(item => {
+        const totalItem = item.harga * item.qty;
+        subtotal += totalItem;
+        jumlahItem += item.qty;
+
+        tbody.innerHTML += `
+            <tr>
+                <td>
+                    <img src="${item.gambar}" class="cart-img"><br>
+                    ${item.nama}<br>
+                    <small>${formatRupiah(item.harga)}</small>
+                </td>
+                <td>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="kurang(${item.id})">-</button>
+                        <span>${item.qty}</span>
+                        <button class="qty-btn" onclick="tambah(${item.id})">+</button>
+                    </div>
+                </td>
+                <td><b>${formatRupiah(totalItem)}</b></td>
+                <td><button class="remove-btn" onclick="hapus(${item.id})">X</button></td>
+            </tr>
+        `;
+    });
+
+    let ongkir = subtotal >= 300000 || subtotal === 0 ? 0 : 20000;
+    let grandTotal = subtotal + ongkir;
+
+    subtotalEl.innerHTML = formatRupiah(subtotal);
+    ongkirEl.innerHTML = formatRupiah(ongkir);
+    totalEl.innerHTML = formatRupiah(grandTotal);
+    cartCount.innerHTML = jumlahItem;
+}
+
+function checkout(){
+    if(cart.length === 0){
+        alert("Keranjang masih kosong.");
+        return;
+    }
+
+    alert("Checkout berhasil diproses. Terima kasih sudah berbelanja di G&C Store.");
+    cart = [];
+    renderCart();
+}
+
+function hubungiCS(){
+    alert("Silakan hubungi CS melalui WhatsApp: 0811-4262-2226");
+}
+
+const carousel = document.getElementById("carousel-bks");
+const slides = document.querySelectorAll(".slide");
+const dotsContainer = document.getElementById("dots");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+
+let slideIndex = 0;
+
+slides.forEach((_, index) => {
+    const dot = document.createElement("span");
+    dot.classList.add("dot");
+
+    if(index === 0){
+        dot.classList.add("active");
+    }
+
+    dot.onclick = () => showSlide(index);
+    dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll(".dot");
+
+function showSlide(index){
+    if(index >= slides.length){
+        slideIndex = 0;
+    }else if(index < 0){
+        slideIndex = slides.length - 1;
+    }else{
+        slideIndex = index;
+    }
+
+    carousel.style.transform = `translateX(-${slideIndex * 100}%)`;
+
+    dots.forEach(dot => dot.classList.remove("active"));
+    dots[slideIndex].classList.add("active");
+}
+
+nextBtn.onclick = function(){
+    showSlide(slideIndex + 1);
+};
+
+prevBtn.onclick = function(){
+    showSlide(slideIndex - 1);
+};
+
+setInterval(function(){
+    showSlide(slideIndex + 1);
+}, 3500);
+
+tampilkanProduk(produk);
+renderCart();
+showSlide(0);
+</script>
+
+</body>
+</html>
